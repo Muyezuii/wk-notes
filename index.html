@@ -3,153 +3,696 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2347c5">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>บันทึกซ้อมของ Peat</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<meta name="theme-color" content="#10b981">
+<title>บันทึกซ้อม · Health & Fitness</title>
 <style>
-/* layout: สรุปสัปดาห์เต็มความกว้าง แล้วฟอร์ม | ประวัติ สองคอลัมน์ */
-:root{--bg:#eef1f6;--panel:#fff;--fg:#172033;--muted:#5b6478;--line:#d5dbe7;--accent:#2347c5;--on-accent:#fff;--track:#c4502d;--soft:#e4e9f8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141f;--panel:#191f2e;--fg:#e8ecf5;--muted:#9aa4ba;--line:#2e374c;--accent:#8ea7ff;--on-accent:#0e1430;--track:#f08a66;--soft:#232d49;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10141f;--panel:#191f2e;--fg:#e8ecf5;--muted:#9aa4ba;--line:#2e374c;--accent:#8ea7ff;--on-accent:#0e1430;--track:#f08a66;--soft:#232d49;color-scheme:dark}
+:root{
+ --bg:#f2f8f5;--bg2:#e6f4ed;--card:#ffffff;--ink:#10241d;--mut:#5b7369;
+ --pri:#10b981;--pri-d:#059669;--pri2:#d1fae5;--acc:#0ea5e9;--amb:#f59e0b;
+ --line:#dcebe3;--warn:#ef4444;--r:18px;
+ --shadow:0 6px 22px -8px rgba(16,46,33,.10),0 2px 6px -1px rgba(16,46,33,.04);
+}
+@media(prefers-color-scheme:dark){:root{
+ --bg:#0b1411;--bg2:#10201a;--card:#13211c;--ink:#e7f4ee;--mut:#86a397;
+ --pri:#34d399;--pri-d:#10b981;--pri2:rgba(16,185,129,.16);--acc:#38bdf8;--amb:#fbbf24;
+ --line:#21372e;--warn:#f87171;
+ --shadow:0 10px 26px -8px rgba(0,0,0,.5);
+}}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:15px/1.6 "IBM Plex Sans Thai",sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-main{max-width:960px;margin:0 auto;padding-block:28px 48px;display:grid;gap:18px}
-h1,h2,.num{font-family:Kanit,sans-serif;margin:0;line-height:1.3}
-h1{font-size:28px}h2{font-size:18px}
-.muted{color:var(--muted);font-size:13px;margin:0}
-section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
-.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:8px}
-.num{font-size:34px;font-variant-numeric:tabular-nums}
-.bar{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin:14px 0 6px}
-.bar i{display:block;height:100%;width:0;background:var(--track);transition:width .4s}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:18px;text-align:center}
-.col{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12px;font-variant-numeric:tabular-nums}
-.plot{height:110px;display:flex;align-items:flex-end;border-bottom:1px solid var(--line)}
-.plot i{display:block;width:100%;background:var(--accent);border-radius:4px 4px 0 0}
-.today{font-weight:600;color:var(--track)}
-.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
-@media (max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-label{display:grid;gap:4px;font-size:13px;font-weight:500;min-width:0}
-.full{grid-column:1/-1}
-input,select,button{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%;min-width:0}
-button{cursor:pointer;width:auto;font-weight:600}
-button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:2px solid var(--track);outline-offset:2px}
-ul{list-style:none;margin:8px 0 0;padding:0}
-li{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-li>div{min-width:0;overflow-wrap:anywhere}
-li button{font-size:13px;padding:4px 10px;flex:none}
-.goal{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px}
-.goal input{width:90px}
-#msg{color:var(--track);min-height:1.6em;margin:0}
+body{
+ margin:0;color:var(--ink);font:16px/1.55 "Noto Sans Thai",system-ui,-apple-system,sans-serif;
+ padding-bottom:96px;min-height:100vh;
+ background:
+  radial-gradient(circle at 10% -5%, rgba(16,185,129,.14), transparent 42%),
+  radial-gradient(circle at 92% 8%, rgba(14,165,233,.10), transparent 36%),
+  var(--bg);
+}
+header{
+ position:sticky;top:0;z-index:20;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;
+ background:rgba(242,248,245,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ border-bottom:1px solid var(--line);
+}
+@media(prefers-color-scheme:dark){header{background:rgba(11,20,17,.82)}}
+header h1{font-size:19px;margin:0;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+.brand-dot{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--pri),var(--acc));display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:16px;box-shadow:0 4px 10px rgba(16,185,129,.28)}
+#clock{background:var(--card);border:1px solid var(--line);padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+#view{padding:10px 16px;max-width:720px;margin:auto}
+.card{
+ background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0;
+ box-shadow:var(--shadow);transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card h3{margin:0 0 10px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:6px}
+.hero-card{
+ background:linear-gradient(135deg,#059669 0%,#0d9488 58%,#0284c7 100%);
+ color:#fff;border:0;position:relative;overflow:hidden;
+}
+.hero-card::after{
+ content:"";position:absolute;right:-28px;top:-28px;width:130px;height:130px;border-radius:50%;
+ background:rgba(255,255,255,.12);pointer-events:none;
+}
+.hero-card .mut{color:rgba(255,255,255,.84)}
+.hero-card .pill{background:rgba(255,255,255,.20);color:#fff;backdrop-filter:blur(6px)}
+.hero-card button{background:#fff;color:#047857;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.hero-card button:disabled{background:rgba(255,255,255,.26);color:#fff;opacity:.95;box-shadow:none}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{
+ width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);
+ transition:border-color .18s, box-shadow .18s, background .18s;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(16,185,129,.18);background:var(--card)}
+textarea{min-height:90px;resize:vertical}
+label{font-size:13px;color:var(--mut);display:block;margin:8px 0 3px;font-weight:500}
+button{
+ border:0;border-radius:12px;padding:10px 14px;background:linear-gradient(135deg,var(--pri),var(--pri-d));
+ color:#fff;cursor:pointer;font-weight:600;
+ transition:transform .12s ease, opacity .15s ease, box-shadow .18s ease, background .18s ease;
+}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.65;cursor:default;transform:none}
+button.ghost{background:var(--pri2);color:var(--pri-d)}
+@media(prefers-color-scheme:dark){button.ghost{color:var(--pri)}}
+button.line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+button.del{background:transparent;color:var(--warn);padding:6px 8px}
+button.sm{padding:6px 11px;font-size:14px;border-radius:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+.chip{white-space:nowrap;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.big{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.mut{color:var(--mut);font-size:13px}
+.bar{height:10px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--acc));border-radius:99px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.macro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.macro-item{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.macro-item b{font-size:15px;display:block}
+.ring-row{display:flex;align-items:center;gap:16px}
+.ring-wrap{position:relative;width:96px;height:96px;flex-shrink:0}
+.ring-svg{width:96px;height:96px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--bg2);stroke-width:9}
+.ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.22,1,.36,1)}
+.ring-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring-mid b{font-size:18px;line-height:1.1}
+.ring-mid span{font-size:11px;color:var(--mut)}
+.sets{width:100%;border-collapse:collapse;margin-top:8px}
+.sets th{font-size:12px;color:var(--mut);font-weight:600;text-align:left;padding-bottom:4px}
+.sets td{padding:3px 4px 3px 0}
+.sets input,.sets select{padding:7px 6px;text-align:center;border-radius:10px}
+nav{
+ position:fixed;bottom:10px;left:12px;right:12px;max-width:696px;margin:auto;
+ background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ border:1px solid var(--line);border-radius:20px;display:flex;padding:4px 6px;
+ padding-bottom:calc(4px + env(safe-area-inset-bottom));box-shadow:0 10px 30px -8px rgba(16,46,33,.18);z-index:25;
+}
+@media(prefers-color-scheme:dark){nav{background:rgba(19,33,28,.88);box-shadow:0 10px 30px -6px rgba(0,0,0,.6)}}
+nav button{flex:1;background:none;color:var(--mut);border-radius:14px;padding:7px 0;font-size:11px;font-weight:600;position:relative}
+nav button span{display:block;font-size:20px;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+nav button.on{color:var(--pri-d);background:var(--pri2)}
+@media(prefers-color-scheme:dark){nav button.on{color:var(--pri)}}
+nav button.on span{transform:translateY(-2px) scale(1.12)}
+#timer{
+ position:fixed;right:14px;bottom:88px;background:linear-gradient(135deg,var(--ink),#1e3a2f);color:#fff;
+ padding:10px 16px;border-radius:99px;display:none;z-index:30;font-weight:700;
+ box-shadow:0 8px 22px rgba(0,0,0,.22);animation:slideUp .25s ease;
+}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;background:var(--pri2);color:var(--pri-d);font-size:12px;font-weight:600}
+@media(prefers-color-scheme:dark){.pill{color:var(--pri)}}
+.days{display:flex;gap:8px;align-items:flex-end;height:82px;padding-top:8px}
+.days div{flex:1;text-align:center;font-size:11px;color:var(--mut);font-weight:600}
+.days i{display:block;background:linear-gradient(180deg,var(--pri),var(--acc));border-radius:8px 8px 3px 3px;min-height:4px;margin-bottom:4px;transform-origin:bottom;animation:barGrow .5s cubic-bezier(.22,1,.36,1) both}
+#modal{position:fixed;inset:0;background:rgba(10,20,16,.48);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;animation:fadeIn .18s ease}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;width:100%;max-width:360px;box-shadow:0 20px 45px rgba(0,0,0,.25);animation:popIn .22s cubic-bezier(.22,1,.36,1)}
+.mbox h3{margin:0 0 6px}
+.mbtns{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+button.danger{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.bodymap-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 10px}
+.bodymap-box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 4px 6px;text-align:center}
+.body-lbl{font-size:12px;color:var(--mut);font-weight:700;margin-bottom:2px}
+.bodymap-svg{width:100%;max-width:170px;height:auto;display:block;margin:0 auto;user-select:none;-webkit-tap-highlight-color:transparent}
+.m-base{fill:var(--card);stroke:var(--line);stroke-width:1.4;pointer-events:none}
+.m-line{fill:none;stroke:var(--line);stroke-width:1.1;pointer-events:none}
+.m-part{fill:rgba(128,140,160,.24);stroke:var(--mut);stroke-width:1.1;cursor:pointer;transition:fill .18s,stroke .18s,filter .18s}
+.m-part:hover{fill:rgba(16,185,129,.35);stroke:var(--pri)}
+.m-part.picked{fill:var(--pri2);stroke:var(--pri);stroke-width:1.6}
+.m-part.on{fill:var(--pri);stroke:var(--pri-d);stroke-width:1.8;filter:drop-shadow(0 0 6px rgba(16,185,129,.4))}
+.m-part.ex-sub{fill:rgba(245,158,11,.28);stroke:#d97706;stroke-width:1.5}
+.m-part.ex-main{fill:var(--pri);stroke:var(--pri-d);stroke-width:1.8;filter:drop-shadow(0 0 6px rgba(16,185,129,.45))}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin:8px 0;box-shadow:var(--shadow)}
+.seg button{background:transparent;color:var(--mut);padding:9px 10px;border-radius:10px;font-weight:700}
+.seg button.on{background:linear-gradient(135deg,var(--pri),var(--pri-d));color:#fff;box-shadow:0 4px 12px rgba(16,185,129,.25)}
+.ex-guide{background:var(--bg);border:1.5px solid var(--pri);border-radius:14px;padding:12px;margin:10px 0;animation:riseIn .22s ease}
+.ex-guide h4{margin:0 0 6px;font-size:15px}
+.pill-sub{display:inline-block;padding:3px 9px;border-radius:99px;background:rgba(245,158,11,.18);color:#b45309;font-size:12px;font-weight:600}
+@media(prefers-color-scheme:dark){.pill-sub{color:#fbbf24}}
+.stat-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat-box b{display:block;font-size:22px;color:var(--pri)}
+.part-grid{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.part-btn{padding:8px 13px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.part-btn.picked{background:var(--pri2);color:var(--pri-d);border-color:var(--pri)}
+@media(prefers-color-scheme:dark){.part-btn.picked{color:var(--pri)}}
+.part-btn.on{background:linear-gradient(135deg,var(--pri),var(--pri-d));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(16,185,129,.25)}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin-top:8px}
+.ex-btn{text-align:left;padding:10px 11px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;gap:2px}
+.ex-btn:hover{border-color:var(--pri);transform:translateY(-1px)}
+.ex-btn.added{border-color:var(--pri);background:var(--pri2)}
+.ex-btn b{font-size:14px;font-weight:700;line-height:1.25}
+.ex-btn span{font-size:11px;color:var(--mut)}
+.tag-row{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}
+.pill-x{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;background:var(--pri2);color:var(--pri-d);font-size:12px;font-weight:600;border:0;cursor:pointer}
+@media(prefers-color-scheme:dark){.pill-x{color:var(--pri)}}
+.live-box{border:2px solid var(--pri);background:linear-gradient(135deg,var(--pri2),rgba(14,165,233,.08))}
+.live-time{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--pri-d);line-height:1.15}
+@media(prefers-color-scheme:dark){.live-time{color:var(--pri)}}
+.pulse-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pri);margin-right:6px;animation:pulseDot 1.4s ease-in-out infinite}
+.anim-in .card,.anim-in .seg{animation:riseIn .32s cubic-bezier(.22,1,.36,1) both}
+.anim-in .card:nth-child(2){animation-delay:.04s}
+.anim-in .card:nth-child(3){animation-delay:.08s}
+.anim-in .card:nth-child(4){animation-delay:.12s}
+.anim-in .card:nth-child(5){animation-delay:.16s}
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes barGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pulseDot{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(16,185,129,.55)}50%{transform:scale(1.18);box-shadow:0 0 0 6px rgba(16,185,129,0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>:root{padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
-<main>
-<header><h1>บันทึกซ้อมของ Peat</h1><p class="muted" id="status">กำลังโหลดข้อมูล…</p></header>
-<section>
-  <h2>สัปดาห์นี้</h2>
-  <div class="stats">
-    <div><div class="num" id="mins">0</div><p class="muted">นาที</p></div>
-    <div><div class="num" id="count">0</div><p class="muted">ครั้ง</p></div>
-    <div><div class="num" id="dist">0</div><p class="muted">กิโลเมตร</p></div>
-    <div><div class="num" id="streak">0</div><p class="muted">วันต่อเนื่อง</p></div>
-  </div>
-  <div class="bar"><i id="fill"></i></div>
-  <p class="muted" id="goalText"></p>
-  <div class="goal"><label for="goal">เป้าหมายต่อสัปดาห์ (นาที)</label><input id="goal" type="number" min="10" max="5000" value="150"><button id="saveGoal" disabled>บันทึกเป้า</button></div>
-  <div class="week" id="week"></div>
-</section>
-<div class="two">
-<section>
-  <h2>เพิ่มการออกกำลังกาย</h2>
-  <form id="form">
-    <label class="full">ประเภท<select id="type"><option>วิ่ง</option><option>เดิน</option><option>ปั่นจักรยาน</option><option>ว่ายน้ำ</option><option>เวทเทรนนิ่ง</option><option>โยคะ / ยืดเหยียด</option><option>แบดมินตัน</option><option>กีฬา</option><option>อื่น ๆ</option></select></label>
-    <label>วันที่<input id="date" type="date" required></label>
-    <label>เวลา (นาที)<input id="dur" type="number" min="1" max="1440" required></label>
-    <label>ระยะทาง (กม.) ไม่บังคับ<input id="km" type="number" min="0" max="1000" step="0.01"></label>
-    <label>ความหนัก<select id="effort"><option>เบา</option><option selected>ปานกลาง</option><option>หนัก</option></select></label>
-    <label class="full">โน้ต เช่น ท่า เซ็ต น้ำหนัก<input id="note" maxlength="200"></label>
-    <button class="primary full" id="add" disabled>บันทึก</button>
-    <p id="msg" class="full" role="status"></p>
-  </form>
-</section>
-<section><h2>ประวัติ</h2><ul id="list"></ul><button id="more" hidden>ดูเพิ่ม</button></section>
-</div>
-</main>
+<header><h1><span class="brand-dot">💚</span> บันทึกซ้อม</h1><span class="mut" id="clock"></span></header>
+<div id="view"></div>
+<div id="timer"></div>
+<nav id="nav"></nav>
+
 <script>
-const $=id=>document.getElementById(id);
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const shift=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
-let items=[],goal=150,limit=15,store=null,loaded=false;
-$('date').value=iso(new Date());
-function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-function render(){
-  const now=new Date(),today=iso(now),mon=shift(now,-((now.getDay()+6)%7));
-  const days=[...Array(7)].map((_,i)=>iso(shift(mon,i)));
-  const wk=items.filter(x=>days.includes(x.date));
-  const per=days.map(d=>wk.filter(x=>x.date===d).reduce((s,x)=>s+x.dur,0));
-  const total=per.reduce((a,b)=>a+b,0);
-  $('mins').textContent=total;$('count').textContent=wk.length;
-  $('dist').textContent=+wk.reduce((s,x)=>s+(x.km||0),0).toFixed(2);
-  const have=new Set(items.map(x=>x.date));let c=have.has(today)?now:shift(now,-1),n=0;
-  while(have.has(iso(c))){n++;c=shift(c,-1)}
-  $('streak').textContent=n;
-  $('fill').style.width=Math.min(100,total/goal*100)+'%';
-  $('goalText').textContent=total>=goal?`ถึงเป้า ${goal} นาทีแล้ว เยี่ยมมาก`:`เป้า ${goal} นาที เหลืออีก ${goal-total} นาที`;
-  const max=Math.max(30,...per);
-  $('week').replaceChildren(...days.map((d,i)=>{const col=el('div','col'+(d===today?' today':'')),p=el('div','plot'),b=el('i');b.style.height=per[i]/max*100+'%';p.append(b);col.append(el('span','',per[i]||'–'),p,el('span','',['จ','อ','พ','พฤ','ศ','ส','อา'][i]));return col}));
-  const sorted=[...items].sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
-  $('list').replaceChildren(...sorted.slice(0,limit).map(x=>{
-    const li=el('li'),info=el('div'),btn=el('button','', 'ลบ');
-    const when=new Date(x.date+'T00:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
-    info.append(el('strong','',`${x.type} ${x.dur} นาที`+(x.km?` · ${x.km} กม.`:'')),el('p','muted',`${when} · ${x.effort}`+(x.note?` · ${x.note}`:'')));
-    btn.onclick=async()=>{if(!btn.dataset.sure){btn.dataset.sure=1;btn.textContent='ยืนยันลบ';setTimeout(()=>{delete btn.dataset.sure;btn.textContent='ลบ'},4000);return}
-      btn.disabled=true;try{await store.remove(x.id)}catch(e){btn.disabled=false;$('msg').textContent='ลบไม่สำเร็จ ลองอีกครั้ง'}};
-    li.append(info,btn);return li}));
-  if(!sorted.length)$('list').append(el('li','muted',loaded?'ยังไม่มีรายการ กรอกฟอร์ม “เพิ่มการออกกำลังกาย” เพื่อบันทึกครั้งแรก':'กำลังโหลด…'));
-  $('more').hidden=sorted.length<=limit;
-}
-$('more').onclick=()=>{limit+=30;render()};
-function ready(text){loaded=true;$('status').textContent=text;$('add').disabled=$('saveGoal').disabled=false;render()}
-function local(){
-  const KEY='peat-workouts';let data={items:[],goal:150},ok=true;
-  try{data=JSON.parse(localStorage.getItem(KEY))||data}catch(e){ok=false}
-  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){ok=false}items=[...data.items];goal=data.goal;$('goal').value=goal;render()};
-  store={add:async x=>{data.items.push({...x,id:String(x.at)});save()},remove:async id=>{data.items=data.items.filter(i=>i.id!==id);save()},setGoal:async g=>{data.goal=g;save()}};
-  save();ready(ok?'ข้อมูลเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น':'เบราว์เซอร์นี้เก็บข้อมูลไม่ได้ ข้อมูลจะหายเมื่อปิดหน้า');
-}
-async function start(){
-  render();
-  let db=null,uid=null;
-  try{if(window.claude?.use){db=await claude.use('db');const u=await claude.use('user');uid=u&&await u.id()}}catch(e){}
-  if(!db||!uid)return local();
-  const col=db.collection('data/users/'+uid);
-  store={add:x=>col.doc('w'+x.at).set(x),remove:id=>col.doc(id).delete(),setGoal:g=>col.doc('goal').set({goal:g})};
-  col.onSnapshot(s=>{
-    const all=s.docs.map(d=>({...d.data(),id:d.id}));
-    items=all.filter(x=>x.id!=='goal');const g=all.find(x=>x.id==='goal');
-    if(g){goal=g.goal;if(document.activeElement!==$('goal'))$('goal').value=goal}
-    ready('ข้อมูลบันทึกออนไลน์ แต่ละบัญชีเห็นเฉพาะข้อมูลของตัวเอง');
-  },()=>{$('status').textContent='โหลดข้อมูลไม่สำเร็จ ลองรีเฟรชหน้า'});
-}
-$('form').onsubmit=async e=>{
-  e.preventDefault();if(!store)return;
-  const x={type:$('type').value,date:$('date').value,dur:Math.round(+$('dur').value),km:+$('km').value||0,effort:$('effort').value,note:$('note').value.trim(),at:Date.now()};
-  $('add').disabled=true;$('msg').textContent='';
-  try{await store.add(x);$('dur').value=$('km').value=$('note').value='';$('msg').textContent='บันทึกแล้ว'}
-  catch(err){$('msg').textContent='บันทึกไม่สำเร็จ ลองอีกครั้ง'}
-  $('add').disabled=false;
+"use strict";
+const KEY="bunthuek-sorm-v2";
+const LIB={
+ "อก":["Bench Press","Incline Dumbbell Press","Chest Fly","Push-up","Cable Crossover","Dips"],
+ "หลัง":["Deadlift","Pull-up","Lat Pulldown","Barbell Row","Seated Cable Row","Face Pull"],
+ "ไหล่":["Overhead Press","Lateral Raise","Rear Delt Fly","Arnold Press","Shrug"],
+ "แขน":["Barbell Curl","Dumbbell Curl","Hammer Curl","Triceps Pushdown","Skull Crusher","Overhead Triceps Extension"],
+ "ขา":["Squat","Leg Press","Romanian Deadlift","Lunge","Leg Extension","Leg Curl","Calf Raise","Hip Thrust"],
+ "ลำตัว":["Plank","Crunch","Hanging Leg Raise","Cable Crunch","Russian Twist"]
 };
-$('saveGoal').onclick=async()=>{const g=Math.round(+$('goal').value);if(!(g>=10&&g<=5000)){$('msg').textContent='ใส่เป้าหมาย 10–5000 นาที';return}
-  try{await store.setGoal(g);$('msg').textContent='บันทึกเป้าแล้ว'}catch(e){$('msg').textContent='บันทึกเป้าไม่สำเร็จ'}};
-start();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+const EX_INFO={
+ "Bench Press":{th:"ดันบาร์เบลนอนราบ",main:["อก"],sub:["ไหล่","แขน"],how:"นอนราบเกร็งสะบัก จับบาร์กว้างกว่าไหล่ ลดบาร์ลงแตะกลางอก แล้วดันขึ้นตรง ๆ"},
+ "Incline Dumbbell Press":{th:"ดันดัมเบลเบาะเอียง",main:["อก"],sub:["ไหล่","แขน"],how:"ปรับเบาะเอียง ~30–45° ดันดัมเบลขึ้นเหนืออกบน แล้วค่อย ๆ ผ่อนลงช้า ๆ"},
+ "Chest Fly":{th:"กางแขนบีบอก",main:["อก"],sub:["ไหล่"],how:"กางแขนโค้งเล็กน้อยเหมือนโอบต้นไม้จนตึงอก แล้วบีบแขนเข้าหากันตรงกลาง"},
+ "Push-up":{th:"วิดพื้น",main:["อก"],sub:["ไหล่","แขน","ลำตัว"],how:"วางมือกว้างกว่าไหล่ ลำตัวตรงเป็นเส้นเดียว ลดตัวลงจนอกเกือบแตะพื้นแล้วดันขึ้น"},
+ "Cable Crossover":{th:"ดึงเคเบิลบีบอก",main:["อก"],sub:["ไหล่"],how:"ก้าวขาไปหน้าหนึ่งก้าว โน้มตัวเล็กน้อย ดึงสายเคเบิลจากด้านข้างมาประกบหน้าอก"},
+ "Dips":{th:"ดิปบาร์คู่",main:["อก","แขน"],sub:["ไหล่"],how:"จับบาร์คู่ โน้มตัวไปหน้าเล็กน้อย งอศอกลดตัวลงแล้วดันขึ้น"},
+ "Deadlift":{th:"เดดลิฟต์",main:["หลัง","ขา"],sub:["ลำตัว","แขน"],how:"ยืนเท้ากว้างเท่าสะโพก หลังตรง พับสะโพกจับบาร์แล้วยืดตัวขึ้นด้วยแรงขาและสะโพก"},
+ "Pull-up":{th:"ดึงข้อ",main:["หลัง"],sub:["แขน","ไหล่"],how:"โหนบาร์กว้างกว่าไหล่ ดึงอกขึ้นหาบาร์โดยกดไหล่ลง ไม่ใช้แรงเหวี่ยง"},
+ "Lat Pulldown":{th:"ดึงเคเบิลลงหน้าอก",main:["หลัง"],sub:["แขน"],how:"นั่งล็อกขา จับบาร์กว้าง ดึงบาร์ลงมาที่อกบนพร้อมบีบสะบักเข้าหากัน"},
+ "Barbell Row":{th:"ก้มพายบาร์เบล",main:["หลัง"],sub:["แขน","ลำตัว"],how:"พับสะโพกไปหน้า หลังตรง ดึงบาร์เข้าหาสะดือแล้วบีบหลังค้างไว้สั้น ๆ"},
+ "Seated Cable Row":{th:"นั่งดึงเคเบิล",main:["หลัง"],sub:["แขน","ไหล่"],how:"นั่งหลังตรง ยันเท้า ดึงมือจับเข้าหาหน้าท้องพร้อมหนีบสะบักเข้าหากัน"},
+ "Face Pull":{th:"ดึงเชือกเข้าหาหน้า",main:["ไหล่","หลัง"],sub:["แขน"],how:"ดึงเชือกระดับหน้าผาก แยกปลายเชือกออกข้างหู บีบสะบักหลัง"},
+ "Overhead Press":{th:"ดันขึ้นเหนือหัว",main:["ไหล่"],sub:["แขน","ลำตัว"],how:"ยืนหรือนั่งหลังตรง ดันบาร์/ดัมเบลจากระดับไหปลาร้าขึ้นตรงเหนือศีรษะ อย่าแอ่นหลัง"},
+ "Lateral Raise":{th:"ยกดัมเบลด้านข้าง",main:["ไหล่"],sub:[],how:"ถือดัมเบลข้างลำตัว ยกแขนออกด้านข้างสูงระดับไหล่ งอศอกเล็กน้อย"},
+ "Rear Delt Fly":{th:"กางแขนไหล่หลัง",main:["ไหล่"],sub:["หลัง"],how:"ก้มตัวไปข้างหน้าหลังตรง กางแขนออกด้านข้างเพื่อบีบกล้ามเนื้อไหล่ด้านหลัง"},
+ "Arnold Press":{th:"อาร์โนลด์เพรส",main:["ไหล่"],sub:["แขน"],how:"เริ่มถือดัมเบลหันฝ่ามือเข้าตัว แล้วหมุนข้อมือออกพร้อมดันขึ้นเหนือหัว"},
+ "Shrug":{th:"ยักไหล่",main:["ไหล่"],sub:["แขน"],how:"ถือดัมเบล/บาร์ข้างตัว ยกไหล่ขึ้นตรง ๆ หาใบหู ค้าง 1 วิ แล้วผ่อนลง"},
+ "Barbell Curl":{th:"พับแขนบาร์เบล",main:["แขน"],sub:[],how:"ยืนจับบาร์หงายมือ ล็อกศอกไว้ข้างลำตัว พับแขนยกบาร์ขึ้นแล้วผ่อนลงช้า ๆ"},
+ "Dumbbell Curl":{th:"พับแขนดัมเบล",main:["แขน"],sub:[],how:"ถือดัมเบลข้างลำตัว พับแขนขึ้นพร้อมบิดฝ่ามือหงายขึ้นด้านบน"},
+ "Hammer Curl":{th:"แฮมเมอร์เคิร์ล",main:["แขน"],sub:[],how:"ถือดัมเบลหันฝ่ามือเข้าหากันตลอดเวลา แล้วยกขึ้นลงเหมือนถือค้อน"},
+ "Triceps Pushdown":{th:"กดเคเบิลหลังแขน",main:["แขน"],sub:[],how:"ยืนหน้าเครื่องเคเบิล หนีบศอกไว้ข้างตัว กดมือจับลงจนแขนเหยียดตึง"},
+ "Skull Crusher":{th:"พับศอกนอนราบ",main:["แขน"],sub:[],how:"นอนหงายชูบาร์/ดัมเบลตรงขึ้น ล็อกต้นแขนนิ่ง พับศอกลงข้างขมับแล้วเหยียดขึ้น"},
+ "Overhead Triceps Extension":{th:"เหยียดหลังแขนเหนือหัว",main:["แขน"],sub:[],how:"ถือดัมเบลไว้หลังศีรษะ ศอกชี้ขึ้น แล้วเหยียดแขนขึ้นตรงเหนือหัว"},
+ "Squat":{th:"สควอท",main:["ขา"],sub:["ลำตัว","หลัง"],how:"ยืนเท้ากว้างเท่าไหล่ หลังตรง ย่อสะโพกลงเหมือนนั่งเก้าอี้จนต้นขาขนานพื้น แล้วดันส้นเท้าขึ้น"},
+ "Leg Press":{th:"เครื่องดันขา",main:["ขา"],sub:[],how:"นั่งชิดเบาะ วางเท้าบนแท่น ดันแท่นออกจนขาเกือบตึง (อย่าล็อกเข่า) แล้วงอเข่าผ่อนลง"},
+ "Romanian Deadlift":{th:"อาร์ดีแอล (ต้นขาหลัง)",main:["ขา"],sub:["หลัง"],how:"เข่างอเล็กน้อยคงที่ พับสะโพกไปหลังให้บาร์ชิดหน้าแข้งจนตึงต้นขาหลัง แล้วดึงสะโพกกลับ"},
+ "Lunge":{th:"ก้าวขาย่อ",main:["ขา"],sub:["ลำตัว"],how:"ก้าวขาหนึ่งไปหน้า ย่อเข่าลงจนเข่าหน้าและหลังตั้งฉาก ~90° แล้วดันตัวกลับขึ้น"},
+ "Leg Extension":{th:"เครื่องเตะขาหน้า",main:["ขา"],sub:[],how:"นั่งบนเครื่อง แผ่นรองอยู่เหนือข้อเท้า เตะขาขึ้นจนเข่าเหยียดตรงแล้วผ่อนลงช้า ๆ"},
+ "Leg Curl":{th:"เครื่องพับขาหลัง",main:["ขา"],sub:[],how:"นอนคว่ำหรือนั่งบนเครื่อง พับส้นเท้าเข้าหาสะโพกเพื่อบีบต้นขาด้านหลัง"},
+ "Calf Raise":{th:"เขย่งน่อง",main:["ขา"],sub:[],how:"ยืนปลายเท้าบนขอบขั้นบันได ลดส้นเท้าลงให้ตึงแล้วเขย่งขึ้นสูงสุดค้าง 1 วิ"},
+ "Hip Thrust":{th:"ดันสะโพก",main:["ขา"],sub:["ลำตัว"],how:"พิงหลังบนม้านั่ง วางบาร์บนสะโพก ดันสะโพกขึ้นจนลำตัวขนานพื้นพร้อมบีบก้น"},
+ "Plank":{th:"แพลงก์",main:["ลำตัว"],sub:["ไหล่"],how:"ค้ำศอกและปลายเท้า เกร็งท้องและก้นให้ลำตัวตรงเป็นเส้นเดียว อย่าให้เอวแอ่น"},
+ "Crunch":{th:"ซิทอัพช่วงบน",main:["ลำตัว"],sub:[],how:"นอนหงายชันเข่า ยกเฉพาะหัวไหล่ขึ้นจากพื้นโดยเกร็งม้วนหน้าท้อง ไม่ใช้แรงดึงคอ"},
+ "Hanging Leg Raise":{th:"ห้อยตัวยกขา",main:["ลำตัว"],sub:["แขน"],how:"โหนบาร์แขนตึง เกร็งหน้าท้องยกเข่าหรือขาเหยียดขึ้นระดับเอวแล้วผ่อนลงช้า ๆ"},
+ "Cable Crunch":{th:"คุกเข่าดึงเชือกพับท้อง",main:["ลำตัว"],sub:[],how:"คุกเข่าจับเชือกไว้ข้างขมับ ม้วนลำตัวก้มลงหาหน้าขาด้วยแรงหน้าท้อง"},
+ "Russian Twist":{th:"บิดเอว",main:["ลำตัว"],sub:[],how:"นั่งเอนหลัง ~45° ยกส้นเท้าลอยหรือวางพื้น บิดลำตัวสลับซ้าย-ขวา"}
+};
+const RUN_MODES=["วิ่งนอกบ้าน","ลู่วิ่ง","เดินเร็ว","ปั่นจักรยาน","อื่นๆ"];
+const RUN_FEELS=["สบายๆ","กำลังดี","เหนื่อย","หนักมาก"];
+const SET_TYPES={n:"ปกติ",w:"วอร์ม",d:"ดรอป",f:"ล้า"};
+const MEALS=["เช้า","กลางวัน","เย็น","ของว่าง"];
+const TABS=[["home","🏠","วันนี้"],["work","🏋️","ซ้อม"],["food","🍚","อาหาร"],["notes","📝","โน้ต"],["me","👤","โปรไฟล์"]];
+
+const PART_ICON={"อก":"🫁","หลัง":"🔙","ไหล่":"🦾","แขน":"💪","ขา":"🦵","ลำตัว":"🧱","ของฉัน":"⭐"};
+
+let S=load();
+let ui={tab:"home",workMode:"weight",histAll:false,group:"อก",foodDay:todayKey(),q:"",editNote:null,open:null,showMap:true,previewEx:null,openHow:null};
+
+function load(){
+ try{const d=JSON.parse(localStorage.getItem(KEY));if(d)return d}catch(e){}
+ return {workouts:[],foods:[],notes:[],weights:[],checkins:[],custom:[],settings:{name:"",kcal:2000,protein:120,aiUrl:""}};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){choose("บันทึกลงเครื่องไม่ได้","ลองสำรองข้อมูลไว้ก่อนนะ",[["ok","โอเค"]])}}
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function pad(n){return String(n).padStart(2,"0")}
+function keyOf(d){d=new Date(d);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function todayKey(){return keyOf(new Date())}
+function nowLocal(){const d=new Date();return keyOf(d)+"T"+pad(d.getHours())+":"+pad(d.getMinutes())}
+function fmtDate(k){return new Date(k+"T00:00").toLocaleDateString("th-TH",{weekday:"short",day:"numeric",month:"short",year:"2-digit"})}
+function fmtTime(iso){return new Date(iso).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})}
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+
+/* ---------- คำนวณ ---------- */
+function volume(w){let v=0;w.exercises.forEach(e=>e.sets.forEach(s=>{if(s.t!=="w")v+=num(s.w)*num(s.r)}));return Math.round(v)}
+function e1rm(s){return num(s.r)>0?Math.round(num(s.w)*(1+num(s.r)/30)):0}
+function dayFoods(k){return S.foods.filter(f=>keyOf(f.at)===k)}
+function dayKcal(k){return Math.round(dayFoods(k).reduce((a,f)=>a+num(f.kcal),0))}
+function dayMacro(k,m){return Math.round(dayFoods(k).reduce((a,f)=>a+num(f[m]),0))}
+function W(){return S.workouts.filter(w=>!w.draft)}
+function hasWork(k){return W().some(w=>keyOf(w.start)===k&&(w.kind==="run"?(num(w.run?.km)>0||num(w.run?.min)>0):w.exercises.some(e=>e.sets.length)||!!w.end))}
+function calcPace(km,min){km=num(km);min=num(min);if(km<=0||min<=0)return "—";const tot=Math.round((min/km)*60);return Math.floor(tot/60)+":"+pad(tot%60)+" /กม."}
+function fmtClock(ms){const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),ss=s%60;return pad(h)+":"+pad(m)+":"+pad(ss)}
+function fmtDur(a,b){if(!a||!b)return "";const mins=Math.max(1,Math.round((new Date(b)-new Date(a))/60000));if(mins<60)return mins+" นาที";const h=Math.floor(mins/60),m=mins%60;return h+" ชม."+(m?" "+m+" นาที":"")}
+function runningWork(){return S.workouts.find(w=>w.draft&&w.running)}
+function tickElapsed(){document.querySelectorAll("[data-elapsed]").forEach(el=>{const ms=Date.now()-new Date(el.dataset.elapsed).getTime();el.textContent=fmtClock(ms)})}
+function dayPoints(k){let p=0;if(S.checkins.includes(k))p+=10;if(hasWork(k))p+=10;if(dayFoods(k).length)p+=5;return p}
+function streak(){let c=0,d=new Date();if(!dayPoints(keyOf(d)))d.setDate(d.getDate()-1);while(dayPoints(keyOf(d))>0){c++;d.setDate(d.getDate()-1)}return c}
+function totalPoints(){const ks=new Set([...S.checkins,...W().map(w=>keyOf(w.start)),...S.foods.map(f=>keyOf(f.at))]);let t=0;ks.forEach(k=>t+=dayPoints(k));return t}
+function allExercises(){const set=new Set();Object.values(LIB).forEach(a=>a.forEach(x=>set.add(x)));S.custom.forEach(c=>set.add(c.name));return [...set]}
+function lastSets(name){for(const w of [...W()].sort((a,b)=>b.start.localeCompare(a.start))){const e=w.exercises.find(x=>x.name===name&&x.sets.length);if(e)return e.sets}return null}
+function prOf(name){let b=0;W().forEach(w=>w.exercises.forEach(e=>{if(e.name===name)e.sets.forEach(s=>{if(s.t!=="w")b=Math.max(b,e1rm(s))})}));return b}
+
+/* ---------- วาดหน้า ---------- */
+function render(keepScroll){
+ $("#nav").innerHTML=TABS.map(t=>`<button class="${ui.tab===t[0]?"on":""}" data-act="tab" data-v="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join("");
+ const v=$("#view");
+ v.classList.remove("anim-in");
+ v.innerHTML=({home,work,food,notes,me})[ui.tab]();
+ if(!keepScroll){void v.offsetWidth;v.classList.add("anim-in");window.scrollTo(0,0)}
+ tickElapsed();
+}
+function calRing(kc,goal){
+ const pct=Math.min(100,Math.round(kc/goal*100)),r=38,c=2*Math.PI*r,off=c*(1-pct/100);
+ return `<div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 96 96">
+  <defs><linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--pri)"/><stop offset="100%" stop-color="var(--acc)"/></linearGradient></defs>
+  <circle class="ring-bg" cx="48" cy="48" r="${r}"/>
+  <circle class="ring-fg" cx="48" cy="48" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>
+ </svg><div class="ring-mid"><b>${pct}%</b><span>${kc} kcal</span></div></div>`;
+}
+function syncAutoTitle(w){
+ if(!w)return;
+ const parts=w.parts||[];
+ if(w.autoTitle||(!w.title&&w.draft)){
+  w.title=parts.length?"เวท: "+parts.join(" + "):"";
+  w.autoTitle=true;
+ }
+}
+function partCls(w,p){
+ if(ui.previewEx&&EX_INFO[ui.previewEx]){
+  const inf=EX_INFO[ui.previewEx];
+  if(inf.main.includes(p))return "m-part ex-main";
+  if(inf.sub.includes(p))return "m-part ex-sub";
+ }
+ const parts=w.parts||[];
+ return "m-part"+(parts.includes(p)?" picked":"")+(parts.includes(p)&&ui.group===p?" on":"");
+}
+function bodyMapSvg(w){
+ const base=`<circle class="m-base" cx="100" cy="24" r="15"/><rect class="m-base" x="92" y="38" width="16" height="14" rx="4"/><path class="m-base" d="M74 52 Q100 47 126 52 L134 78 L120 156 L80 156 L66 78 Z"/><path class="m-base" d="M80 154 L120 154 L126 178 L100 184 L74 178 Z"/><ellipse class="m-base" cx="46" cy="166" rx="6" ry="9"/><ellipse class="m-base" cx="154" cy="166" rx="6" ry="9"/><ellipse class="m-base" cx="81" cy="311" rx="8" ry="6"/><ellipse class="m-base" cx="119" cy="311" rx="8" ry="6"/>`;
+ const front=`<svg class="bodymap-svg" viewBox="0 0 200 325" aria-label="แผนภาพกล้ามเนื้อด้านหน้า">${base}
+  <g class="${partCls(w,"ไหล่")}" data-act="pickPart" data-part="ไหล่" role="button" aria-label="ไหล่"><title>ไหล่</title><path d="M73 53 Q57 57 55 78 Q62 84 73 79 Z"/><path d="M127 53 Q143 57 145 78 Q138 84 127 79 Z"/></g>
+  <g class="${partCls(w,"อก")}" data-act="pickPart" data-part="อก" role="button" aria-label="อก"><title>อก</title><path d="M75 56 Q87 54 98 61 L98 89 Q84 92 73 83 Z"/><path d="M125 56 Q113 54 102 61 L102 89 Q116 92 127 83 Z"/></g>
+  <g class="${partCls(w,"แขน")}" data-act="pickPart" data-part="แขน" role="button" aria-label="แขน"><title>แขน</title><path d="M55 81 Q64 85 72 82 L68 118 Q58 121 51 116 Z"/><path d="M145 81 Q136 85 128 82 L132 118 Q142 121 149 116 Z"/><path d="M51 120 Q59 124 67 121 L57 158 Q48 160 44 155 Z"/><path d="M149 120 Q141 124 133 121 L143 158 Q152 160 156 155 Z"/></g>
+  <g class="${partCls(w,"ลำตัว")}" data-act="pickPart" data-part="ลำตัว" role="button" aria-label="ลำตัว"><title>ลำตัว</title><rect x="85" y="94" width="13" height="16" rx="4"/><rect x="102" y="94" width="13" height="16" rx="4"/><rect x="85" y="112" width="13" height="16" rx="4"/><rect x="102" y="112" width="13" height="16" rx="4"/><rect x="86" y="130" width="12" height="22" rx="4"/><rect x="102" y="130" width="12" height="22" rx="4"/><path d="M75 94 L83 96 L83 149 L77 144 Z"/><path d="M125 94 L117 96 L117 149 L123 144 Z"/></g>
+  <g class="${partCls(w,"ขา")}" data-act="pickPart" data-part="ขา" role="button" aria-label="ขา"><title>ขา</title><path d="M73 170 Q86 177 98 182 L94 238 Q81 240 72 234 Z"/><path d="M127 170 Q114 177 102 182 L106 238 Q119 240 128 234 Z"/><path d="M73 244 Q84 242 93 246 L88 302 Q80 305 74 300 Z"/><path d="M127 244 Q116 242 107 246 L112 302 Q120 305 126 300 Z"/></g>
+ </svg>`;
+ const back=`<svg class="bodymap-svg" viewBox="0 0 200 325" aria-label="แผนภาพกล้ามเนื้อด้านหลัง">${base}
+  <g class="${partCls(w,"ไหล่")}" data-act="pickPart" data-part="ไหล่" role="button" aria-label="ไหล่"><title>ไหล่</title><path d="M90 46 L110 46 L124 56 L100 69 L76 56 Z"/><path d="M74 55 Q57 59 55 79 Q63 85 73 79 Z"/><path d="M126 55 Q143 59 145 79 Q137 85 127 79 Z"/></g>
+  <g class="${partCls(w,"หลัง")}" data-act="pickPart" data-part="หลัง" role="button" aria-label="หลัง"><title>หลัง</title><path d="M75 63 L98 71 L98 122 L81 124 Q72 95 75 63 Z"/><path d="M125 63 L102 71 L102 122 L119 124 Q128 95 125 63 Z"/><path d="M82 126 L118 126 L114 154 L86 154 Z"/></g>
+  <g class="${partCls(w,"แขน")}" data-act="pickPart" data-part="แขน" role="button" aria-label="แขน"><title>แขน</title><path d="M55 82 Q64 85 72 82 L68 118 Q58 121 51 116 Z"/><path d="M145 82 Q136 85 128 82 L132 118 Q142 121 149 116 Z"/><path d="M51 120 Q59 124 67 121 L57 158 Q48 160 44 155 Z"/><path d="M149 120 Q141 124 133 121 L143 158 Q152 160 156 155 Z"/></g>
+  <g class="${partCls(w,"ขา")}" data-act="pickPart" data-part="ขา" role="button" aria-label="ขา"><title>ขา</title><path d="M74 156 L98 158 L98 188 Q78 190 72 178 Z"/><path d="M126 156 L102 158 L102 188 Q122 190 128 178 Z"/><path d="M73 190 Q86 194 97 192 L94 238 Q81 240 73 234 Z"/><path d="M127 190 Q114 194 103 192 L106 238 Q119 240 127 234 Z"/><path d="M73 244 Q84 240 93 246 L88 302 Q80 305 74 300 Z"/><path d="M127 244 Q116 240 107 246 L112 302 Q120 305 126 300 Z"/></g>
+ </svg>`;
+ return `<div class="bodymap-wrap"><div class="bodymap-box"><div class="body-lbl">ด้านหน้า</div>${front}</div><div class="bodymap-box"><div class="body-lbl">ด้านหลัง</div>${back}</div></div>`;
+}
+function home(){
+ const k=todayKey(),kc=dayKcal(k),goal=num(S.settings.kcal)||2000,pNow=dayMacro(k,"p"),pGoal=num(S.settings.protein)||120;
+ const checked=S.checkins.includes(k);
+ const todayW=W().filter(w=>keyOf(w.start)===k);
+ const rw=runningWork();
+ return `${rw?`<div class="card live-box"><div class="row"><div class="grow"><b><span class="pulse-dot"></span>กำลังซ้อมอยู่</b><div class="mut">${esc(rw.title||"เวทเทรนนิ่ง")}</div></div><div class="live-time" data-elapsed="${esc(rw.start)}">00:00:00</div></div><button style="width:100%;margin-top:8px" data-act="openRunning" data-id="${rw.id}">กลับไปจดซ้อม / กดหยุด</button></div>`:""}
+ <div class="card hero-card"><div class="mut">${fmtDate(k)}</div>
+ <div class="big">สวัสดี${S.settings.name?" "+esc(S.settings.name):""} 👋</div>
+ <div class="row" style="margin-top:10px"><button data-act="checkin" ${checked?"disabled":""}>${checked?"✅ เช็กอินแล้ววันนี้ (+10)":"✨ เช็กอินรายวัน +10 แต้ม"}</button>
+ <span class="pill">🔥 ต่อเนื่อง ${streak()} วัน</span><span class="pill">⭐ ${dayPoints(k)} แต้มวันนี้</span></div></div>
+ <div class="card"><h3>🥗 โภชนาการวันนี้</h3>
+  <div class="ring-row">${calRing(kc,goal)}
+   <div class="grow">
+    <div class="big" style="font-size:24px">${kc} <span class="mut">/ ${goal} kcal</span></div>
+    <div class="mut" style="margin:4px 0 6px">โปรตีน ${pNow} / ${pGoal} g</div>
+    <div class="bar"><i style="width:${Math.min(100,Math.round(pNow/pGoal*100))}%"></i></div>
+    <button class="ghost sm" data-act="tab" data-v="food" style="margin-top:10px">+ บันทึกอาหาร</button>
+   </div>
+  </div>
+ </div>
+ <div class="card"><h3>💪 กิจกรรมวันนี้</h3>
+ ${todayW.length?todayW.map(w=>w.kind==="run"?`<div style="padding:4px 0">🏃 <b>${esc(w.title||"วิ่ง")}</b> · ${num(w.run?.km)} กม. · ${num(w.run?.min)} นาที</div>`:`<div style="padding:4px 0">🏋️ <b>${esc(w.title||"เวท")}</b>${fmtDur(w.start,w.end)?" · ⏱ "+fmtDur(w.start,w.end):""} · ${w.exercises.length} ท่า · ${volume(w)} กก.</div>`).join(""):`<div class="mut">ยังไม่ได้ซ้อมวันนี้ ลุกมาขยับกันหน่อย!</div>`}
+ <button class="ghost sm" data-act="tab" data-v="work" style="margin-top:10px">ไปหน้าซ้อม</button></div>`;
+}
+function work(){
+ const act=S.workouts.find(w=>w.id===ui.open);
+ if(act)return act.kind==="run"?runEditor(act):workEditor(act);
+ const isRun=ui.workMode==="run";
+ const rw=runningWork();
+ const drafts=S.workouts.filter(w=>w.draft&&(!rw||w.id!==rw.id));
+ const allList=[...W()].sort((a,b)=>b.start.localeCompare(a.start));
+ const list=ui.histAll?allList:allList.filter(w=>isRun?w.kind==="run":w.kind!=="run");
+ const wCard=(w)=>{
+  if(w.kind==="run"){
+   const r=w.run||{};
+   return `<div class="card"><div data-act="openWork" data-id="${w.id}" style="cursor:pointer">
+    <div class="row"><b class="grow">🏃 ${esc(w.title||r.mode||"วิ่ง")}</b><span class="mut">${fmtDate(keyOf(w.start))} ${fmtTime(w.start)}</span></div>
+    <div class="mut">${num(r.km)} กม. · ${num(r.min)} นาที · เพซ ${calcPace(r.km,r.min)}${r.feel?" · "+esc(r.feel):""}</div></div>
+    <div class="row" style="margin-top:6px"><button class="line sm" data-act="openWork" data-id="${w.id}">ดู/แก้ไข</button><button class="del sm" data-act="delWork" data-id="${w.id}">🗑 ลบ</button></div></div>`;
+  }
+  const dur=fmtDur(w.start,w.end);
+  return `<div class="card"><div data-act="openWork" data-id="${w.id}" style="cursor:pointer">
+   <div class="row"><b class="grow">🏋️ ${esc(w.title||"เวทเทรนนิ่ง")}</b><span class="mut">${fmtDate(keyOf(w.start))} ${fmtTime(w.start)}</span></div>
+   ${(w.parts||[]).length?`<div class="tag-row">${w.parts.map(p=>`<span class="pill">${esc(p)}</span>`).join("")}</div>`:""}
+   <div class="mut">${w.exercises.map(e=>esc(e.name)).join(", ")||"บันทึกเฉพาะเวลา/ส่วนที่ซ้อม"}</div>
+   <div class="mut">${dur?"⏱ "+dur+" · ":""}ปริมาณรวม ${volume(w)} กก. · ${w.exercises.reduce((a,e)=>a+e.sets.length,0)} เซ็ต</div></div>
+   <div class="row" style="margin-top:6px"><button class="line sm" data-act="openWork" data-id="${w.id}">ดู/แก้ไข</button><button class="del sm" data-act="delWork" data-id="${w.id}">🗑 ลบ</button></div></div>`;
+ };
+ return `${rw?`<div class="card live-box"><div class="row"><div class="grow"><b><span class="pulse-dot"></span>กำลังซ้อมอยู่ (จับเวลาต่อเนื่อง)</b><div class="mut">${esc(rw.title||"เวทเทรนนิ่ง")}</div></div><div class="live-time" data-elapsed="${esc(rw.start)}">00:00:00</div></div><div class="row" style="margin-top:8px"><button class="grow" data-act="openWork" data-id="${rw.id}">เปิดบันทึกซ้อม / กดหยุด</button></div></div>`:""}
+  <div class="seg">
+   <button class="${!isRun?"on":""}" data-act="workMode" data-v="weight">🏋️ เวทเทรนนิ่ง</button>
+   <button class="${isRun?"on":""}" data-act="workMode" data-v="run">🏃 วิ่ง / คาร์ดิโอ</button>
+  </div>
+  ${isRun?`<div class="card"><h3>🏃 บันทึกการวิ่ง / คาร์ดิโอ</h3>
+   <div class="mut">เลือกประเภทเพื่อเริ่มบันทึก หรือกดบันทึกวิ่งใหม่</div>
+   <div class="part-grid">${RUN_MODES.map(m=>`<button class="part-btn" data-act="newRun" data-mode="${m}">🏃 ${m}</button>`).join("")}</div>
+   <button data-act="newRun" data-mode="วิ่งนอกบ้าน" style="width:100%;margin-top:4px">+ บันทึกวิ่งใหม่</button></div>`
+  :`<div class="card"><h3>🏋️ บันทึกเวทเทรนนิ่ง</h3>
+   <div class="mut">เลือกส่วนที่เล่นวันนี้ — จะแสดงเฉพาะท่าของส่วนนั้น</div>
+   <div class="part-grid">${Object.keys(LIB).map(p=>`<button class="part-btn" data-act="startPart" data-part="${p}">${PART_ICON[p]||""} ${p}</button>`).join("")}</div>
+   <button data-act="newWork" style="width:100%;margin-top:4px">+ เลือกหลายส่วนบนหุ่น</button></div>`}
+  ${drafts.map(w=>`<div class="card" style="border-color:var(--pri)"><b>📝 แบบร่าง ยังไม่เริ่มจับเวลา</b>
+   <div class="mut">${w.kind==="run"?"🏃":"🏋️"} ${esc(w.title||"ซ้อม")}${w.kind==="run"?` · ${num(w.run?.km)} กม.`:` · ${w.exercises.length} ท่า`}</div>
+   <div class="row" style="margin-top:6px"><button class="sm" data-act="openWork" data-id="${w.id}">ทำต่อ</button><button class="del sm" data-act="delWork" data-id="${w.id}">ทิ้งแบบร่าง</button></div></div>`).join("")}
+  <div class="row" style="margin:14px 2px 0"><h3 class="grow" style="margin:0">ประวัติ${ui.histAll?"ทั้งหมด":isRun?"การวิ่ง":"เวทเทรนนิ่ง"}</h3>
+   <button class="line sm" data-act="toggleHistAll">${ui.histAll?"เฉพาะหมวดนี้":"ดูทั้งหมด"}</button></div>
+  ${list.length?list.map(wCard).join(""):`<div class="mut" style="padding:12px">ยังไม่มีประวัติ${ui.histAll?"":isRun?"การวิ่ง":"เวทเทรนนิ่ง"}</div>`}`;
+}
+function runEditor(w){
+ const r=w.run||(w.run={mode:"วิ่งนอกบ้าน",km:"",min:"",feel:"กำลังดี"});
+ return `${w.draft?'<div class="card" style="border-color:var(--pri)">📝 <b>แบบร่าง</b> ยังไม่ถูกบันทึกเป็นประวัติ จนกว่าจะกด “ยืนยันการวิ่ง” ด้านล่าง</div>':""}
+  <div class="row"><button class="line sm" data-act="closeWork">← กลับ</button><button class="del sm" data-act="delWork" data-id="${w.id}">ลบรายการนี้</button></div>
+  <div class="card"><h3>🏃 บันทึกการวิ่ง / คาร์ดิโอ</h3>
+   <label>ประเภท</label>
+   <div class="part-grid">${RUN_MODES.map(m=>`<button class="part-btn${r.mode===m?" on":""}" data-act="runMode" data-v="${m}">${m}</button>`).join("")}</div>
+   <label>ชื่อรายการ</label><input data-f="title" value="${esc(w.title)}" placeholder="เช่น วิ่งสวนลุม 5 กม.">
+   <div class="row" style="margin-top:6px">
+    <div class="grow"><label>ระยะทาง (กม.)</label><input inputmode="decimal" data-r="km" value="${esc(r.km)}" placeholder="0.0"></div>
+    <div class="grow"><label>เวลา (นาที)</label><input inputmode="decimal" data-r="min" value="${esc(r.min)}" placeholder="0"></div>
+   </div>
+   <div class="stat-box" style="margin-top:10px"><span class="mut">เพซเฉลี่ย</span><b id="paceVal">${calcPace(r.km,r.min)}</b></div>
+   <label style="margin-top:8px">ความรู้สึก / ความหนัก</label>
+   <div class="part-grid">${RUN_FEELS.map(f=>`<button class="part-btn${r.feel===f?" on":""}" data-act="runFeel" data-v="${f}">${f}</button>`).join("")}</div>
+   <div class="row"><div class="grow"><label>เริ่ม</label><input type="datetime-local" data-f="start" value="${w.start.slice(0,16)}"></div>
+   <div class="grow"><label>จบ</label><input type="datetime-local" data-f="end" value="${(w.end||"").slice(0,16)}"></div></div></div>
+  <div class="card"><label>โน้ตการวิ่ง</label><textarea data-f="note" placeholder="เส้นทาง รองเท้า อัตราการเต้นหัวใจ อากาศ">${esc(w.note||"")}</textarea>
+   <button style="width:100%;margin-top:8px" data-act="finish">${w.draft?"✅ ยืนยันการวิ่ง":"✅ บันทึกการแก้ไข"}</button></div>`;
+}
+function workEditor(w){
+ const parts=w.parts||[];
+ const availGroups=parts.concat(S.custom.length?["ของฉัน"]:[]);
+ if(parts.length&&!availGroups.includes(ui.group))ui.group=parts[0];
+ const curGroup=availGroups.includes(ui.group)?ui.group:(parts[0]||"");
+ const names=curGroup==="ของฉัน"?S.custom.map(c=>c.name):(LIB[curGroup]||[]);
+ const countMap={};w.exercises.forEach(e=>{countMap[e.name]=(countMap[e.name]||0)+1});
+ const pv=ui.previewEx&&EX_INFO[ui.previewEx]?EX_INFO[ui.previewEx]:null;
+ const dur=fmtDur(w.start,w.end);
+ return `<div class="row"><button class="line sm" data-act="closeWork">← กลับ</button><button class="del sm" data-act="delWork" data-id="${w.id}">ลบการซ้อม</button></div>
+ ${w.draft?(w.running?`<div class="card live-box">
+   <div class="row"><div class="grow"><b><span class="pulse-dot"></span>กำลังจับเวลาซ้อม</b><div class="mut">ออกจากแอพได้เลย เวลายังเดินต่ออัตโนมัติ</div></div><div class="live-time" data-elapsed="${esc(w.start)}">00:00:00</div></div>
+   <button class="danger" style="width:100%;margin-top:10px" data-act="finish">⏹ หยุดซ้อม & บันทึกเสร็จสิ้น</button>
+  </div>`:`<div class="card" style="border-color:var(--pri)">
+   <div class="mut">เลือกส่วนที่เล่นวันนี้ แล้วกดเริ่มจับเวลาซ้อมได้เลย</div>
+   <button style="width:100%;margin-top:8px" data-act="startWorkTimer">▶ บันทึก & เริ่มจับเวลาซ้อม</button>
+  </div>`):""}
+ <div class="card">
+  <div class="row"><h3 class="grow" style="margin:0">1. วันนี้เล่นส่วนไหน?</h3><button class="line sm" data-act="toggleMap">${ui.showMap?"ซ่อนหุ่น":"เปลี่ยน/เพิ่มส่วน"}</button></div>
+  ${parts.length?`<div class="tag-row" style="margin-top:6px">${parts.map(p=>`<button class="pill-x" data-act="rmPart" data-part="${p}" title="เอาออก">${PART_ICON[p]||""} ${esc(p)} ✕</button>`).join("")}</div>`:`<div class="mut" style="margin-top:4px">ยังไม่ได้เลือกส่วน — แตะบนหุ่นหรือปุ่มด้านล่าง</div>`}
+  ${ui.showMap?`${pv?`<div class="mut" style="margin-top:4px">กำลังดูท่า: 🟢 กล้ามเนื้อหลัก · 🟠 กล้ามเนื้อรอง</div>`:""}
+   ${bodyMapSvg(w)}
+   <div class="part-grid">${Object.keys(LIB).map(p=>{const picked=parts.includes(p),on=curGroup===p;return `<button class="part-btn${picked?" picked":""}${on?" on":""}" data-act="pickPart" data-part="${p}">${PART_ICON[p]||""} ${p}${picked?" ✓":""}</button>`}).join("")}</div>`:""}
+  <label>ชื่อการซ้อม</label><input data-f="title" value="${esc(w.title)}" placeholder="ตั้งให้อัตโนมัติตามส่วนที่เลือก หรือพิมพ์เอง">
+  ${!w.draft?`<div class="row"><div class="grow"><label>เริ่ม</label><input type="datetime-local" data-f="start" value="${w.start.slice(0,16)}"></div>
+   <div class="grow"><label>จบ</label><input type="datetime-local" data-f="end" value="${(w.end||"").slice(0,16)}"></div></div>`:""}
+  <div class="mut" style="margin-top:6px">${dur?"⏱ ใช้เวลา <b>"+dur+"</b> · ":""}ปริมาณรวม <b>${volume(w)}</b> กก. (ไม่นับเซ็ตวอร์ม)</div>
+  <div class="row" style="margin-top:6px">พักเซ็ต: ${[60,90,120,180].map(s=>`<button class="line sm" data-act="timer" data-s="${s}">${s} วิ</button>`).join("")}</div></div>
+ ${w.exercises.map((e,i)=>{const prev=lastSets(e.name),pr=prOf(e.name),inf=EX_INFO[e.name],showHow=ui.openHow===i;return `<div class="card">
+  <div class="row"><div class="grow"><b>${esc(e.name)}</b>${inf?` <span class="mut">(${esc(inf.th)})</span>`:""}</div>${inf?`<button class="line sm" data-act="toggleHow" data-i="${i}">${showHow?"ซ่อนวิธีทำ":"? วิธีทำ"}</button>`:""}<button class="del sm" data-act="delEx" data-i="${i}">ลบท่า</button></div>
+  ${showHow&&inf?`<div class="ex-guide" style="margin:8px 0">
+   <div class="tag-row"><span class="mut">ได้ส่วน:</span>${inf.main.map(m=>`<span class="pill">หลัก: ${esc(m)}</span>`).join("")}${inf.sub.map(s=>`<span class="pill-sub">รอง: ${esc(s)}</span>`).join("")}</div>
+   <div style="font-size:14px;margin-top:4px">${esc(inf.how)}</div></div>`:""}
+  <div class="mut">${prev?"ครั้งก่อน: "+prev.slice(0,4).map(s=>num(s.w)+"×"+num(s.r)).join(", "):"ยังไม่เคยทำท่านี้"}${pr?" · 1RM ประมาณสูงสุด "+pr+" กก.":""}</div>
+  <table class="sets"><tr><th>#</th><th>ชนิด</th><th>กก.</th><th>ครั้ง</th><th>RPE</th><th></th></tr>
+  ${e.sets.map((s,j)=>`<tr><td>${j+1}</td>
+   <td><select data-s="${i},${j},t">${Object.entries(SET_TYPES).map(([k,v])=>`<option value="${k}" ${s.t===k?"selected":""}>${v}</option>`).join("")}</select></td>
+   <td><input inputmode="decimal" data-s="${i},${j},w" value="${esc(s.w)}"></td>
+   <td><input inputmode="numeric" data-s="${i},${j},r" value="${esc(s.r)}"></td>
+   <td><input inputmode="decimal" data-s="${i},${j},rpe" value="${esc(s.rpe||"")}"></td>
+   <td><button class="del sm" data-act="delSet" data-i="${i}" data-j="${j}">✕</button></td></tr>`).join("")}</table>
+  <div class="row" style="margin-top:6px"><button class="ghost sm" data-act="addSet" data-i="${i}">+ เซ็ต</button>
+  <button class="line sm" data-act="copySet" data-i="${i}">คัดลอกเซ็ตล่าสุด</button></div>
+  <label>โน้ตท่านี้</label><input data-en="${i}" value="${esc(e.note||"")}" placeholder="เช่น ฟอร์มดี / เมื่อยไหล่"></div>`}).join("")}
+ <div class="card">
+  <h3>2. ท่าเฉพาะส่วนที่เลือก${parts.length?` (${parts.map(esc).join(" + ")})`:""}</h3>
+  ${!parts.length?`<div class="mut">👆 เลือกส่วนที่เล่นด้านบนก่อน แล้วท่าเฉพาะส่วนนั้นจะแสดงตรงนี้</div>`:`
+   ${availGroups.length>1?`<div class="part-grid">${availGroups.map(g=>`<button class="part-btn${curGroup===g?" on":""}" data-act="group" data-v="${g}">${PART_ICON[g]||""} ${g}</button>`).join("")}</div>`:""}
+   ${curGroup!=="ของฉัน"?`<button class="ghost" style="width:100%;margin:4px 0 8px" data-act="addQuickPart" data-part="${esc(curGroup)}">+ บันทึกเซ็ต “${esc(curGroup)}” เลย (ไม่ต้องเลือกชื่อท่า)</button>`:""}
+   <div class="mut">ท่าเฉพาะส่วน <b>${esc(curGroup)}</b> (แตะเพื่อดูวิธีทำ & ส่วนที่ได้)</div>
+   ${pv?`<div class="ex-guide">
+    <div class="row"><h4 class="grow">${esc(ui.previewEx)} · ${esc(pv.th)}</h4><button class="del sm" data-act="closePreview">✕</button></div>
+    <div class="tag-row">${pv.main.map(m=>`<span class="pill">หลัก: ${esc(m)}</span>`).join("")}${pv.sub.map(s=>`<span class="pill-sub">รอง: ${esc(s)}</span>`).join("")}</div>
+    <div style="font-size:14px;margin:6px 0 10px">${esc(pv.how)}</div>
+    <button style="width:100%" data-act="addEx" data-n="${esc(ui.previewEx)}">+ เพิ่มท่านี้ลงรายการซ้อม</button></div>`:""}
+   <div class="ex-grid">${names.map(n=>{const prev=lastSets(n),cnt=countMap[n]||0,inf=EX_INFO[n],isPv=ui.previewEx===n;return `<button class="ex-btn${cnt?" added":""}" style="${isPv?"border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)":""}" data-act="${inf?"previewEx":"addEx"}" data-n="${esc(n)}"><b>${cnt?"✓ ":""}${esc(n)}${cnt>1?" ×"+cnt:""}</b><span>${inf?esc(inf.th):""}${prev?(inf?" · ":"")+"ล่าสุด "+num(prev[0].w)+"×"+num(prev[0].r):(inf?"":"แตะเพื่อเพิ่ม")}</span></button>`}).join("")}</div>
+   <div class="row" style="margin-top:10px"><input class="grow" id="customEx" placeholder="เพิ่มท่าของฉันเอง"><button class="ghost sm" data-act="addCustom">เพิ่ม</button></div>`}
+ </div>
+ <div class="card"><label>โน้ตการซ้อมนี้</label><textarea data-f="note" placeholder="ความรู้สึก การนอน อาหารก่อนซ้อม">${esc(w.note||"")}</textarea>
+ <button class="${w.running?"danger":""}" style="width:100%;margin-top:8px" data-act="finish">${w.running?"⏹ หยุดซ้อม & บันทึกเสร็จสิ้น":(w.draft?"✅ บันทึกเสร็จสิ้น":"✅ บันทึกการแก้ไข")}</button></div>`;
+}
+function food(){
+ const k=ui.foodDay,list=dayFoods(k).sort((a,b)=>a.at.localeCompare(b.at));
+ const kc=dayKcal(k),goal=num(S.settings.kcal)||2000;
+ const p=dayMacro(k,"p"),c=dayMacro(k,"c"),f=dayMacro(k,"f");
+ return `<div class="card"><label>วันที่</label><input type="date" id="foodDay" value="${k}">
+ <div class="ring-row" style="margin-top:12px">${calRing(kc,goal)}
+  <div class="grow">
+   <div class="big" style="font-size:24px">${kc} <span class="mut">/ ${goal} kcal</span></div>
+   <div class="mut">เหลืออีก ${Math.max(0,goal-kc)} kcal</div>
+  </div>
+ </div>
+ <div class="macro-grid">
+  <div class="macro-item"><span class="mut">โปรตีน</span><b style="color:var(--pri)">${p} g</b></div>
+  <div class="macro-item"><span class="mut">คาร์บ</span><b style="color:var(--acc)">${c} g</b></div>
+  <div class="macro-item"><span class="mut">ไขมัน</span><b style="color:var(--amb)">${f} g</b></div>
+ </div></div>
+ <div class="card"><h3>+ บันทึกอาหาร</h3>
+ <div class="row"><button class="ghost sm" data-act="photo">📷 ให้ AI ประเมินจากรูป</button><input type="file" id="photoIn" accept="image/*" hidden></div>
+ <div id="aiMsg" class="mut"></div>
+ <label>ชื่ออาหาร</label><input id="fName" placeholder="เช่น ข้าวมันไก่ 1 จาน">
+ <div class="row"><div class="grow"><label>แคล</label><input id="fKcal" inputmode="numeric"></div>
+ <div class="grow"><label>โปรตีน g</label><input id="fP" inputmode="decimal"></div>
+ <div class="grow"><label>คาร์บ g</label><input id="fC" inputmode="decimal"></div>
+ <div class="grow"><label>ไขมัน g</label><input id="fF" inputmode="decimal"></div></div>
+ <div class="row"><div class="grow"><label>มื้อ</label><select id="fMeal">${MEALS.map(m=>`<option>${m}</option>`).join("")}</select></div>
+ <div class="grow"><label>วัน/เวลา</label><input type="datetime-local" id="fAt" value="${k===todayKey()?nowLocal():k+"T12:00"}"></div></div>
+ <button style="width:100%;margin-top:10px" data-act="addFood">บันทึก</button></div>
+ ${MEALS.map(m=>{const xs=list.filter(f=>f.meal===m);return xs.length?`<div class="card"><h3>${m} · ${Math.round(xs.reduce((a,f)=>a+num(f.kcal),0))} kcal</h3>
+  ${xs.map(f=>`<div class="row"><div class="grow">${esc(f.name)}<div class="mut">${fmtTime(f.at)} · P${num(f.p)} C${num(f.c)} F${num(f.f)}${f.ai?" · 🤖 AI ประเมิน":""}</div></div><b>${num(f.kcal)}</b><button class="del sm" data-act="delFood" data-id="${f.id}">✕</button></div>`).join("")}</div>`:""}).join("")}`;
+}
+function notes(){
+ const e=S.notes.find(n=>n.id===ui.editNote);
+ const q=ui.q.trim().toLowerCase();
+ const list=[...S.notes].sort((a,b)=>b.at.localeCompare(a.at)).filter(n=>!q||(n.title+n.body+n.tag).toLowerCase().includes(q));
+ return `<div class="card"><h3>${e?"แก้ไขโน้ต":"+ โน้ตใหม่"}</h3>
+ <input id="nTitle" placeholder="หัวข้อ" value="${esc(e?.title)}">
+ <input id="nTag" placeholder="แท็ก เช่น ซ้อม / อาหาร / ไอเดีย" value="${esc(e?.tag)}" style="margin-top:6px">
+ <textarea id="nBody" placeholder="จดอะไรไว้ก็ได้" style="margin-top:6px">${esc(e?.body)}</textarea>
+ <div class="row" style="margin-top:8px"><button data-act="saveNote">บันทึกโน้ต</button>${e?`<button class="line" data-act="cancelNote">ยกเลิก</button>`:""}</div></div>
+ <input id="nSearch" placeholder="🔍 ค้นหาโน้ต" value="${esc(ui.q)}">
+ ${list.map(n=>`<div class="card"><div class="row"><b class="grow">${esc(n.title||"(ไม่มีหัวข้อ)")}</b>${n.tag?`<span class="pill">${esc(n.tag)}</span>`:""}</div>
+ <div class="mut">${fmtDate(keyOf(n.at))} ${fmtTime(n.at)}</div><div style="white-space:pre-wrap;margin-top:6px">${esc(n.body)}</div>
+ <div class="row" style="margin-top:6px"><button class="line sm" data-act="editNote" data-id="${n.id}">แก้ไข</button><button class="del sm" data-act="delNote" data-id="${n.id}">ลบ</button></div></div>`).join("")||`<div class="mut" style="padding:12px">ยังไม่มีโน้ต</div>`}`;
+}
+function me(){
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return keyOf(d)});
+ const ws=[...S.weights].sort((a,b)=>b.d.localeCompare(a.d));
+ return `<div class="card"><h3>⭐ แต้มรายวัน</h3>
+ <div class="row"><div class="big">${totalPoints()}</div><div class="mut">แต้มรวม · ต่อเนื่อง ${streak()} วัน</div></div>
+ <div class="days" style="margin-top:8px">${days.map(k=>`<div><i style="height:${dayPoints(k)*2}px"></i>${new Date(k+"T00:00").getDate()}</div>`).join("")}</div>
+ <div class="mut" style="margin-top:6px">เช็กอิน +10 · บันทึกซ้อม +10 · บันทึกอาหาร +5 (สูงสุด 25/วัน)</div></div>
+ <div class="card"><h3>ตั้งค่า</h3>
+ <label>ชื่อเล่น</label><input data-set="name" value="${esc(S.settings.name)}">
+ <div class="row"><div class="grow"><label>เป้าแคล/วัน</label><input data-set="kcal" inputmode="numeric" value="${esc(S.settings.kcal)}"></div>
+ <div class="grow"><label>เป้าโปรตีน g</label><input data-set="protein" inputmode="numeric" value="${esc(S.settings.protein)}"></div></div>
+ <label>ลิงก์ AI ประเมินแคล (ไม่ต้องใส่ก็ได้)</label><input data-set="aiUrl" value="${esc(S.settings.aiUrl)}" placeholder="https://...">
+ <div class="mut">ห้ามใส่ API key ลงในแอปนี้ ให้ใช้ลิงก์ของเซิร์ฟเวอร์กลางที่เก็บคีย์ไว้แทน</div></div>
+ <div class="card"><h3>⚖️ น้ำหนักตัว</h3><div class="row"><input id="wKg" class="grow" inputmode="decimal" placeholder="กก."><button data-act="addWeight">บันทึก</button></div>
+ ${ws.slice(0,8).map(x=>`<div class="row"><span class="grow">${fmtDate(x.d)}</span><b>${x.kg} กก.</b><button class="del sm" data-act="delWeight" data-id="${x.id}">✕</button></div>`).join("")}</div>
+ <div class="card"><h3>💾 สำรองข้อมูล</h3><div class="row"><button class="ghost" data-act="export">ดาวน์โหลดไฟล์สำรอง</button><button class="line" data-act="import">นำเข้าไฟล์</button><input type="file" id="impIn" accept="application/json" hidden></div>
+ <div class="mut">ข้อมูลเก็บในเครื่องนี้เท่านั้น อย่าลืมสำรองเป็นระยะ</div></div>`;
+}
+
+/* ---------- การกระทำ ---------- */
+function choose(title,text,opts){return new Promise(res=>{
+ const m=document.createElement("div");m.id="modal";
+ m.innerHTML=`<div class="mbox"><h3>${esc(title)}</h3><div class="mut" style="white-space:pre-line">${esc(text)}</div><div class="mbtns">${opts.map((o,i)=>`<button class="${o[2]?"danger":i?"line":""}" data-i="${i}">${esc(o[1])}</button>`).join("")}</div></div>`;
+ m.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b){m.remove();res(opts[+b.dataset.i][0])}else if(e.target===m){m.remove();res(null)}});
+ document.body.appendChild(m)})}
+async function sure(t){return (await choose(t,"ลบแล้วกู้คืนไม่ได้",[["ok","ลบเลย",true],["no","ยกเลิก"]]))==="ok"}
+function curW(){return S.workouts.find(w=>w.id===ui.open)}
+document.addEventListener("click",async ev=>{
+ const el=ev.target.closest("[data-act]");if(!el)return;
+ const a=el.dataset.act,d=el.dataset,w=curW();
+ if(a==="tab"){ui.tab=d.v;ui.open=null;ui.previewEx=null;ui.openHow=null;render();return}
+ if(a==="checkin"){const k=todayKey();if(!S.checkins.includes(k))S.checkins.push(k);save();render();return}
+ if(a==="workMode"){ui.workMode=d.v;render(true);return}
+ if(a==="toggleHistAll"){ui.histAll=!ui.histAll;render(true);return}
+ if(a==="newWork"){const x={id:uid(),kind:"weight",title:"",start:new Date().toISOString(),end:"",exercises:[],note:"",draft:true,running:false,parts:[],autoTitle:true};S.workouts.push(x);ui.open=x.id;ui.showMap=true;ui.previewEx=null;ui.openHow=null;save();render();return}
+ if(a==="startPart"){const p=d.part;const x={id:uid(),kind:"weight",title:"เวท: "+p,start:new Date().toISOString(),end:"",exercises:[],note:"",draft:true,running:false,parts:[p],autoTitle:true};S.workouts.push(x);ui.group=p;ui.open=x.id;ui.showMap=false;ui.previewEx=null;ui.openHow=null;save();render();return}
+ if(a==="newRun"){const m=d.mode||"วิ่งนอกบ้าน";const x={id:uid(),kind:"run",title:m,start:new Date().toISOString(),end:"",exercises:[],note:"",draft:true,autoTitle:true,run:{mode:m,km:"",min:"",feel:"กำลังดี"}};S.workouts.push(x);ui.open=x.id;save();render();return}
+ if(a==="openRunning"){ui.tab="work";ui.open=d.id;ui.previewEx=null;ui.openHow=null;const target=S.workouts.find(z=>z.id===d.id);ui.showMap=!(target&&target.parts&&target.parts.length);render();return}
+ if(a==="openWork"){ui.open=d.id;ui.previewEx=null;ui.openHow=null;if(w){ui.showMap=!(w.parts&&w.parts.length)}else{const target=S.workouts.find(z=>z.id===d.id);ui.showMap=!(target&&target.parts&&target.parts.length)}render();return}
+ if(a==="startWorkTimer"&&w){
+  if(!(w.parts||[]).length){await choose("เลือกส่วนที่เล่นก่อนนะ","แตะเลือกส่วนที่จะซ้อมวันนี้ก่อนกดเริ่มจับเวลา",[["ok","โอเค"]]);return}
+  w.start=new Date().toISOString();w.end="";w.running=true;ui.showMap=false;save();render(true);return}
+ if(a==="closeWork"){
+  if(w&&w.running){ui.open=null;ui.previewEx=null;ui.openHow=null;save();render();return}
+  if(w&&w.draft){
+   if(!w.exercises.length&&!(w.parts||[]).length){S.workouts=S.workouts.filter(x=>x.id!==w.id);save();ui.open=null;render();return}
+   const c=await choose("ออกจากการซ้อมนี้?","ตอนนี้ยังเป็นแบบร่าง ยังไม่ถูกบันทึกเป็นประวัติ",[["keep","เก็บแบบร่างไว้ทำต่อ"],["del","ทิ้งแบบร่าง",true],["stay","กลับไปแก้ต่อ"]]);
+   if(c==="del"){S.workouts=S.workouts.filter(x=>x.id!==w.id);save()}
+   else if(c!=="keep")return;
+  }
+  ui.open=null;ui.previewEx=null;ui.openHow=null;render();return}
+ if(a==="delWork"){const x=S.workouts.find(z=>z.id===d.id);if(await sure(x&&x.draft?"ทิ้งแบบร่างนี้?":"ลบการซ้อมนี้?")){S.workouts=S.workouts.filter(z=>z.id!==d.id);ui.open=null;save();render()}return}
+ if(a==="runMode"&&w&&w.run){w.run.mode=d.v;if(w.autoTitle||!w.title){w.title=d.v;w.autoTitle=true}save();render(true);return}
+ if(a==="runFeel"&&w&&w.run){w.run.feel=d.v;save();render(true);return}
+ if(a==="toggleMap"){ui.showMap=!ui.showMap;render(true);return}
+ if(a==="pickPart"&&w){
+  const p=d.part;w.parts=w.parts||[];
+  const wasOn=ui.group===p,hadPv=!!ui.previewEx;ui.group=p;ui.previewEx=null;
+  if(p!=="ของฉัน"){
+   const idx=w.parts.indexOf(p);
+   if(idx===-1)w.parts.push(p);
+   else if(wasOn&&!hadPv)w.parts.splice(idx,1);
+   syncAutoTitle(w);
+  }
+  save();render(true);return}
+ if(a==="rmPart"&&w){w.parts=(w.parts||[]).filter(p=>p!==d.part);syncAutoTitle(w);save();render(true);return}
+ if(a==="group"){ui.group=d.v;ui.previewEx=null;render(true);return}
+ if(a==="previewEx"){ui.previewEx=ui.previewEx===d.n?null:d.n;render(true);return}
+ if(a==="closePreview"){ui.previewEx=null;render(true);return}
+ if(a==="toggleHow"){const i=+d.i;ui.openHow=ui.openHow===i?null:i;render(true);return}
+ if(a==="addQuickPart"&&w){
+  const p=d.part,nm="ซ้อม"+p;
+  const prev=lastSets(nm);
+  w.exercises.push({name:nm,note:"",sets:prev?prev.slice(0,3).map(s=>({t:"n",w:s.w,r:s.r,rpe:""})):[{t:"n",w:"",r:"",rpe:""}]});
+  w.parts=w.parts||[];if(!w.parts.includes(p)){w.parts.push(p);syncAutoTitle(w)}
+  save();render(true);return}
+ if(a==="addEx"&&w){
+  const prev=lastSets(d.n);
+  w.exercises.push({name:d.n,note:"",sets:prev?prev.slice(0,3).map(s=>({t:"n",w:s.w,r:s.r,rpe:""})):[{t:"n",w:"",r:"",rpe:""}]});
+  if(ui.group!=="ของฉัน"){w.parts=w.parts||[];if(!w.parts.includes(ui.group)){w.parts.push(ui.group);syncAutoTitle(w)}}
+  ui.previewEx=null;save();render(true);return}
+ if(a==="addCustom"&&w){const n=$("#customEx").value.trim();if(!n)return;if(!S.custom.some(c=>c.name===n))S.custom.push({name:n});w.exercises.push({name:n,note:"",sets:[{t:"n",w:"",r:"",rpe:""}]});save();render(true);return}
+ if(a==="delEx"&&w){if(await sure("ลบท่านี้?")){w.exercises.splice(+d.i,1);if(ui.openHow===+d.i)ui.openHow=null;save();render(true)}return}
+ if(a==="addSet"&&w){w.exercises[+d.i].sets.push({t:"n",w:"",r:"",rpe:""});save();render(true);return}
+ if(a==="copySet"&&w){const s=w.exercises[+d.i].sets;const l=s[s.length-1]||{t:"n",w:"",r:""};s.push({...l});save();render(true);return}
+ if(a==="delSet"&&w){w.exercises[+d.i].sets.splice(+d.j,1);save();render(true);return}
+ if(a==="finish"&&w){
+  if(w.kind==="run"){
+   const r=w.run||{};
+   if(num(r.km)<=0&&num(r.min)<=0){await choose("ยังยืนยันไม่ได้","กรอกระยะทางหรือเวลาวิ่งก่อนนะ",[["ok","โอเค"]]);return}
+   const c=await choose(w.draft?"ยืนยันการวิ่งนี้?":"บันทึกการแก้ไข?",`${r.mode||"วิ่ง"} · ${num(r.km)} กม. · ${num(r.min)} นาที\nเพซเฉลี่ย ${calcPace(r.km,r.min)}`,[["ok","✅ ยืนยัน"],["no","กลับไปแก้"]]);
+   if(c!=="ok")return;
+   if(w.draft||!w.end)w.end=new Date().toISOString();delete w.draft;save();ui.open=null;render();return;
+  }
+  const ex=w.exercises.map(e=>({...e,sets:e.sets.filter(s=>num(s.r)>0||num(s.w)>0)})).filter(e=>e.sets.length);
+  const nowIso=new Date().toISOString();
+  const dur=fmtDur(w.start,w.draft?nowIso:(w.end||nowIso));
+  if(!ex.length){
+   if(!(w.parts||[]).length){await choose("ยังบันทึกไม่ได้","เลือกส่วนที่เล่นหรือกรอกเซ็ตก่อนนะ",[["ok","โอเค"]]);return}
+   const c=await choose(w.running?"หยุดซ้อม & บันทึกเวลาไว้?":"ยังไม่ได้กรอกน้ำหนัก/จำนวนครั้ง",`${dur?"ใช้เวลา "+dur+" · ":""}ส่วนที่เล่น: ${(w.parts||[]).join(" + ")}\nต้องการบันทึกเฉพาะเวลาและส่วนที่เล่นไว้เลยไหม?`,[["ok","✅ บันทึกเสร็จสิ้น"],["no","กลับไปจดเซ็ต"]]);
+   if(c!=="ok")return;
+  }else{
+   const tmp={...w,exercises:ex};
+   const c=await choose(w.running?"หยุดซ้อม & บันทึกเสร็จสิ้น?":(w.draft?"ยืนยันการซ้อมนี้?":"บันทึกการแก้ไข?"),`${dur?"⏱ ใช้เวลา "+dur+"\n":""}${ex.length} ท่า · ${ex.reduce((a,e)=>a+e.sets.length,0)} เซ็ต · ปริมาณรวม ${volume(tmp)} กก.`,[["ok","✅ บันทึกเสร็จสิ้น"],["no","กลับไปแก้"]]);
+   if(c!=="ok")return;
+  }
+  w.exercises=ex;if(w.running||w.draft||!w.end)w.end=nowIso;w.running=false;delete w.draft;save();ui.open=null;render();return}
+ if(a==="timer"){startTimer(+d.s);return}
+ if(a==="addFood"){
+  const name=$("#fName").value.trim();if(!name){await choose("ใส่ชื่ออาหารก่อนนะ","",[["ok","โอเค"]]);return}
+  S.foods.push({id:uid(),name,kcal:num($("#fKcal").value),p:num($("#fP").value),c:num($("#fC").value),f:num($("#fF").value),meal:$("#fMeal").value,at:new Date($("#fAt").value||nowLocal()).toISOString(),ai:!!window._aiFilled});
+  window._aiFilled=false;save();render();return}
+ if(a==="delFood"){if(await sure("ลบรายการอาหารนี้?")){S.foods=S.foods.filter(x=>x.id!==d.id);save();render()}return}
+ if(a==="photo"){$("#photoIn").click();return}
+ if(a==="saveNote"){
+  const t=$("#nTitle").value.trim(),b=$("#nBody").value.trim(),g=$("#nTag").value.trim();if(!t&&!b)return;
+  const e=S.notes.find(n=>n.id===ui.editNote);
+  if(e){e.title=t;e.body=b;e.tag=g}else S.notes.push({id:uid(),title:t,body:b,tag:g,at:new Date().toISOString()});
+  ui.editNote=null;save();render();return}
+ if(a==="editNote"){ui.editNote=d.id;render();return}
+ if(a==="cancelNote"){ui.editNote=null;render();return}
+ if(a==="delNote"){if(await sure("ลบโน้ตนี้?")){S.notes=S.notes.filter(n=>n.id!==d.id);save();render()}return}
+ if(a==="addWeight"){const kg=num($("#wKg").value);if(kg>0){S.weights.push({id:uid(),d:todayKey(),kg});save();render()}return}
+ if(a==="delWeight"){if(await sure("ลบน้ำหนักนี้?")){S.weights=S.weights.filter(x=>x.id!==d.id);save();render()}return}
+ if(a==="export"){const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});const l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="bunthuek-sorm-"+todayKey()+".json";l.click();return}
+ if(a==="import"){$("#impIn").click();return}
+});
+document.addEventListener("change",ev=>{
+ const t=ev.target,w=curW();
+ if(t.dataset.f&&w){let v=t.value;if(t.type==="datetime-local")v=v?new Date(v).toISOString():"";if(t.dataset.f==="title")w.autoTitle=false;w[t.dataset.f]=v;save();if(t.dataset.f==="start")render(true);return}
+ if(t.dataset.s&&w){const [i,j,f]=t.dataset.s.split(",");w.exercises[+i].sets[+j][f]=t.value;save();render(true);return}
+ if(t.dataset.en!==undefined&&w){w.exercises[+t.dataset.en].note=t.value;save();return}
+ if(t.dataset.set){const k=t.dataset.set;S.settings[k]=(k==="kcal"||k==="protein")?num(t.value):t.value;save();return}
+ if(t.id==="foodDay"){ui.foodDay=t.value||todayKey();render();return}
+ if(t.id==="photoIn"&&t.files[0]){estimate(t.files[0]);t.value="";return}
+ if(t.id==="impIn"&&t.files[0]){
+  const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(!d.workouts||!d.foods)throw 0;if((await choose("แทนที่ข้อมูลปัจจุบัน?","ข้อมูลในเครื่องนี้จะถูกแทนที่ด้วยไฟล์สำรอง",[["ok","แทนที่",true],["no","ยกเลิก"]]))==="ok"){S=d;save();render()}}catch(e){await choose("ไฟล์ไม่ถูกต้อง","",[["ok","โอเค"]])}};r.readAsText(t.files[0]);t.value="";return}
+});
+document.addEventListener("input",ev=>{
+ const t=ev.target,w=curW();
+ if(t.id==="nSearch"){ui.q=t.value;const p=t.selectionStart;render(true);const e=$("#nSearch");e.focus();e.setSelectionRange(p,p);return}
+ if(t.dataset.r&&w&&w.run){w.run[t.dataset.r]=t.value;save();const pv=$("#paceVal");if(pv)pv.textContent=calcPace(w.run.km,w.run.min)}
+});
+
+/* ---------- ตัวจับเวลาพัก ---------- */
+let tmr=null;
+function startTimer(s){clearInterval(tmr);let left=s;const el=$("#timer");el.style.display="block";
+ const tick=()=>{el.textContent="⏱ พัก "+Math.floor(left/60)+":"+pad(left%60);if(left--<=0){clearInterval(tmr);el.textContent="⏱ ครบแล้ว! ลุยเซ็ตต่อ 💪";if(navigator.vibrate)navigator.vibrate([200,100,200]);setTimeout(()=>el.style.display="none",4000)}};
+ tick();tmr=setInterval(tick,1000)}
+
+/* ---------- ให้ AI ประเมินแคลจากรูป (ต้องมีเซิร์ฟเวอร์กลาง) ---------- */
+async function estimate(file){
+ const msg=$("#aiMsg");
+ if(!S.settings.aiUrl){msg.textContent="ยังไม่ได้ตั้งลิงก์ AI ในโปรไฟล์ (ดูวิธีทำในแชต) ตอนนี้กรอกเองไปก่อนได้เลย";return}
+ msg.textContent="กำลังประเมิน...";
+ try{
+  const img=await shrink(file);
+  const r=await fetch(S.settings.aiUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image:img})});
+  if(!r.ok)throw new Error(r.status);
+  const d=await r.json();
+  $("#fName").value=d.name||"";$("#fKcal").value=d.kcal??"";$("#fP").value=d.protein??"";$("#fC").value=d.carb??"";$("#fF").value=d.fat??"";
+  window._aiFilled=true;
+  msg.textContent="AI ประเมินให้แล้ว เป็นค่าประมาณ ช่วยเช็กและแก้ตัวเลขก่อนกดบันทึกนะ";
+ }catch(e){msg.textContent="ประเมินไม่สำเร็จ ("+e.message+") ลองกรอกเองก่อนนะ"}
+}
+function shrink(file){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const m=1024,k=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.8))};im.onerror=rej;im.src=URL.createObjectURL(file)})}
+
+setInterval(()=>{$("#clock").textContent=new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"});tickElapsed()},1000);
+render();
 </script>
 </body>
 </html>
